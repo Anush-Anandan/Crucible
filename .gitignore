@@ -1,26 +1,9 @@
-# API keys — never expose these
 .env
-
-# Python cache
 __pycache__/
 *.pyc
-*.pyo
 venv/
-.venv/
-
-# Database — contains your findings
 *.db
-
-# Generated reports
-output_reports/# Node modules
+output_reports/
 node_modules/
 frontend/dist/
-frontend/.vite/
-
-# OS files
 .DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
