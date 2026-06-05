@@ -1,22 +1,25 @@
-const COLOURS = {
-  Critical:      { bg: 'rgba(220,38,38,0.15)',   color: '#DC2626' },
-  High:          { bg: 'rgba(249,112,102,0.15)',  color: '#F97066' },
-  Medium:        { bg: 'rgba(245,158,11,0.15)',   color: '#F59E0B' },
-  Low:           { bg: 'rgba(20,184,166,0.15)',   color: '#14B8A6' },
-  Informational: { bg: 'rgba(99,102,241,0.15)',   color: '#6366F1' },
-  Unknown:       { bg: 'rgba(148,163,184,0.15)',  color: '#94A3B8' },
+const MAP = {
+  Critical:      { bg:'rgba(251,113,133,0.12)', color:'#FB7185', border:'rgba(251,113,133,0.3)' },
+  High:          { bg:'rgba(251,146,60,0.12)',  color:'#FB923C', border:'rgba(251,146,60,0.3)'  },
+  Medium:        { bg:'rgba(251,191,36,0.12)',  color:'#FBBF24', border:'rgba(251,191,36,0.3)'  },
+  Low:           { bg:'rgba(45,212,191,0.12)',  color:'#2DD4BF', border:'rgba(45,212,191,0.3)'  },
+  Informational: { bg:'rgba(99,102,241,0.12)',  color:'#818CF8', border:'rgba(99,102,241,0.3)'  },
+  Unknown:       { bg:'rgba(71,85,105,0.12)',   color:'#64748B', border:'rgba(71,85,105,0.3)'   },
 }
 
 export default function SeverityBadge({ severity }) {
-  const style = COLOURS[severity] || COLOURS.Unknown
+  const s = MAP[severity] || MAP.Unknown
   return (
     <span style={{
-      background:   style.bg,
-      color:        style.color,
+      background:   s.bg,
+      color:        s.color,
+      border:       `1px solid ${s.border}`,
       padding:      '3px 10px',
-      borderRadius: '20px',
-      fontSize:     '12px',
-      fontWeight:   '600',
+      borderRadius: '99px',
+      fontSize:     '11px',
+      fontFamily:   'JetBrains Mono, monospace',
+      fontWeight:   '500',
+      letterSpacing:'0.04em',
       whiteSpace:   'nowrap',
     }}>
       {severity || 'Unknown'}
